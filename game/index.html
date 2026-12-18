@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emberfall Duel: chain elemental cards, read the Warden's intent, burn it down.">
+<title>Emberfall Duel — a card duel of chains and counterplay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Opponent -->
+  <header id="foe-panel" class="panel">
+    <div class="portrait foe-portrait" aria-hidden="true"><div class="portrait-core"></div></div>
+    <div class="panel-main">
+      <div class="panel-row">
+        <span class="name">THE WARDEN</span>
+        <span id="foe-intent" class="intent" title="What the Warden plans next turn"></span>
+        <span id="round-badge">ROUND 1</span>
+      </div>
+      <div class="life-track"><div id="foe-life-fill" class="life-fill foe-fill"></div>
+        <span id="foe-life-text" class="life-text">20 / 20</span></div>
+      <div class="panel-row small">
+        <span id="foe-shield" class="chip shield-chip"></span>
+        <span id="foe-burn" class="chip burn-chip"></span>
+        <span id="foe-energy" class="pips"></span>
+        <span class="spacer"></span>
+        <span id="foe-piles" class="piles"></span>
+      </div>
+    </div>
+    <div id="foe-hand" class="foe-hand" aria-label="Opponent hand"></div>
+  </header>
+
+  <!-- Arena -->
+  <main id="arena">
+    <div id="arena-glow" aria-hidden="true"></div>
+    <div id="played-slot" aria-live="polite"></div>
+    <div id="banner"></div>
+    <div id="log" aria-live="polite"></div>
+    <div id="chain-meter"></div>
+    <button id="end-turn" type="button">END TURN ▸</button>
+    <div id="floaters" aria-hidden="true"></div>
+  </main>
+
+  <!-- Player -->
+  <footer id="you-panel" class="panel">
+    <div class="portrait you-portrait" aria-hidden="true"><div class="portrait-core"></div></div>
+    <div class="panel-main">
+      <div class="panel-row">
+        <span class="name">YOU · EMBER DUELIST</span>
+        <span id="turn-badge">YOUR TURN</span>
+      </div>
+      <div class="life-track"><div id="you-life-fill" class="life-fill you-fill"></div>
+        <span id="you-life-text" class="life-text">20 / 20</span></div>
+      <div class="panel-row small">
+        <span id="you-shield" class="chip shield-chip"></span>
+        <span id="you-burn" class="chip burn-chip"></span>
+        <span id="you-energy" class="pips"></span>
+        <span class="spacer"></span>
+        <span id="you-piles" class="piles"></span>
+      </div>
+    </div>
+  </footer>
+  <nav id="hand" aria-label="Your hand"></nav>
+  <p id="hint">Click a card to play it · keys 1–7 play · Space ends turn · chain one element for bonuses</p>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-suits" aria-hidden="true">
+        <span class="suit ember">▲</span><span class="suit tide">●</span>
+        <span class="suit stone">■</span><span class="suit gale">◆</span>
+        <span class="suit prism">✦</span>
+      </div>
+      <h1>EMBERFALL<br>DUEL</h1>
+      <p class="tagline">Out-chain the Warden. Read its intent. Burn it down.</p>
+      <div class="rules">
+        <p><b>▲ Ember</b> strikes &amp; burns · <b>● Tide</b> heals &amp; draws ·
+           <b>■ Stone</b> shields · <b>◆ Gale</b> draws &amp; refunds</p>
+        <p>Play <b>two or more cards of one element</b> in a turn to ignite a
+           <b>chain bonus</b>. The Warden telegraphs its plan — counter it.
+           First duelist to 0 life falls.</p>
+      </div>
+      <button id="start-btn" type="button">⚔ &nbsp;START THE DUEL</button>
+      <p class="keys">Mouse or keys 1–7 to play · Space to end turn</p>
+    </div>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div id="end-emblem" aria-hidden="true">✦</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p id="end-line" class="tagline"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="again-btn" type="button">↻ &nbsp;DUEL AGAIN</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
